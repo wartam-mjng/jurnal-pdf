@@ -1,0 +1,60 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jurnal Mengajar PDF — SMPN 4 Majenang</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f1f5f9;color:#111}
+.bar{background:#0f766e;color:#fff;padding:14px 18px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.bar h1{font-size:17px;margin:0;flex:1}
+select,button{font-size:15px;padding:9px 12px;border-radius:8px;border:0}
+button{background:#f59e0b;color:#111;font-weight:bold;cursor:pointer}
+#status{padding:12px 18px;color:#475569}
+.lembar{background:#fff;margin:14px auto;max-width:1100px;padding:26px;box-shadow:0 2px 10px #0002}
+.lembar h2,.lembar h3{text-align:center;margin:0}.lembar h2{font-size:16pt}.lembar h3{font-size:12.5pt;margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-size:10.5pt}th,td{border:1px solid #444;padding:4px 6px;vertical-align:top}
+th{background:#e8eef7}td.c{text-align:center;white-space:nowrap}
+.ttd{margin-top:24px;display:flex;justify-content:space-between}.ttd div{width:42%;text-align:center}
+.nama{margin-top:66px;font-weight:bold;text-decoration:underline}
+@media print{body{background:#fff}.bar,#status{display:none}.lembar{box-shadow:none;margin:0;max-width:none;padding:0}
+@page{size:A4 landscape;margin:13mm 11mm}thead{display:table-header-group}tr{page-break-inside:avoid}}
+</style></head><body>
+<div class="bar"><h1>Jurnal Mengajar PDF — SMP Negeri 4 Majenang</h1>
+<select id="guru"><option value="">Pilih nama guru…</option></select>
+<button onclick="window.print()">Cetak / Simpan PDF</button></div>
+<div id="status">Memuat daftar guru…</div>
+<div class="lembar" id="lembar" style="display:none"></div>
+<script>
+var API='https://script.google.com/macros/s/AKfycbxu-7PCswG9XAg_TSYxqH-n4eCwHYtO-pakl42mKsJiuEf4bQWG4IbrXUaM8jeQTfmwsQ/exec';
+var SANDI='guruspenfourma';
+var BULAN=['','Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function panggil(q,cb){var s=document.createElement('script');var n='cb'+Date.now();
+window[n]=function(r){delete window[n];s.remove();cb(r)};
+s.src=API+'?sandi='+SANDI+'&callback='+n+'&'+q;s.onerror=function(){cb({ok:false,pesan:'gagal memuat'})};
+document.body.appendChild(s)}
+function esc(t){return String(t||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+panggil('aksi=daftarGuru',function(r){
+ var sel=document.getElementById('guru');
+ if(!r.ok){document.getElementById('status').textContent='Gagal memuat daftar guru.';return}
+ r.data.forEach(function(n){var o=document.createElement('option');o.value=n;o.textContent=n;sel.appendChild(o)});
+ document.getElementById('status').textContent='Pilih nama guru, jurnalnya langsung tampil. Lalu klik Cetak / Simpan PDF.';
+ var awal=new URLSearchParams(location.search).get('guru');
+ if(awal&&r.data.indexOf(awal)>=0){sel.value=awal;tampil(awal)}
+});
+document.getElementById('guru').onchange=function(){if(this.value)tampil(this.value)};
+function tampil(nama){
+ document.getElementById('status').textContent='Memuat jurnal '+nama+'…';
+ panggil('aksi=jurnal&nama='+encodeURIComponent(nama),function(r){
+  if(!r.ok){document.getElementById('status').textContent='Gagal: '+r.pesan;return}
+  var d=r.data,rows='';
+  d.baris.forEach(function(b,i){var t=b[1].split('-');
+   rows+='<tr><td class="c">'+(i+1)+'</td><td>'+esc(b[0])+', '+parseInt(t[2])+' '+BULAN[parseInt(t[1])]+' '+t[0]+'</td><td class="c">'+esc(b[2])+'</td><td class="c">'+esc(b[3])+'</td><td>'+esc(b[5])+'</td><td>'+esc(b[6])+'</td></tr>'});
+  var kini=new Date();
+  document.getElementById('lembar').innerHTML=
+   '<h2>JURNAL MENGAJAR</h2><h3>SMP NEGERI 4 MAJENANG</h3>'+
+   '<p>Nama Guru: <b>'+esc(d.nama)+'</b> &nbsp;|&nbsp; Mata Pelajaran: '+esc(d.mapel)+'</p>'+
+   '<table><thead><tr><th>No</th><th>Hari, Tanggal</th><th>Kelas</th><th>Jam Ke</th><th>Materi</th><th>Absensi</th></tr></thead><tbody>'+rows+'</tbody></table>'+
+   '<div class="ttd"><div>Mengetahui,<br>Kepala SMP Negeri 4 Majenang<div class="nama">Raden Sri Pramana Budiarsa, S.Pd., M.Pd.</div></div>'+
+   '<div>Majenang, '+kini.getDate()+' '+BULAN[kini.getMonth()+1]+' '+kini.getFullYear()+'<br>Guru Mata Pelajaran<div class="nama">'+esc(d.nama)+'</div></div></div>';
+  document.getElementById('lembar').style.display='block';
+  document.getElementById('status').textContent=d.baris.length+' entri jurnal '+d.nama+'. Klik Cetak / Simpan PDF untuk mencetak.';
+ });
+}
+</script></body></html>
