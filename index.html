@@ -11,7 +11,7 @@ button{background:#f59e0b;color:#111;font-weight:bold;cursor:pointer}
 .lembar h2,.lembar h3{text-align:center;margin:0}.lembar h2{font-size:16pt}.lembar h3{font-size:12.5pt;margin-bottom:6px}
 table{width:100%;border-collapse:collapse;font-size:10.5pt}th,td{border:1px solid #444;padding:4px 6px;vertical-align:top}
 th{background:#e8eef7}td.c{text-align:center;white-space:nowrap}
-.ttd{margin-top:24px;display:flex;justify-content:space-between}.ttd div{width:44%;text-align:left;margin-left:4%}.nama{white-space:nowrap}
+.ttd{margin-top:24px;display:flex;justify-content:space-between}.ttd div{width:42%;text-align:left;margin-left:6%}.nama{white-space:nowrap}
 .nama{margin-top:66px;font-weight:bold;text-decoration:underline}
 @media print{body{background:#fff}.bar,#status{display:none}.lembar{box-shadow:none;margin:0;max-width:none;padding:0}
 @page{size:A4 landscape;margin:13mm 11mm}thead{display:table-header-group}tr{page-break-inside:avoid}}
@@ -60,7 +60,7 @@ function tampil(nama){
    '<div class="ttd"><div>Mengetahui,<br>Kepala SMP Negeri 4 Majenang<div class="nama">Raden Sri Pramana Budiarsa, S.Pd., M.Pd.</div>NIP. 19670830 199203 1 005</div>'+
    '<div>Majenang, '+kini.getDate()+' '+BULAN[kini.getMonth()+1]+' '+kini.getFullYear()+'<br>Guru Mata Pelajaran<div class="nama">'+esc(d.nama)+'</div></div></div>';
   document.getElementById('lembar').style.display='block';
-  var tersimpan=localStorage.getItem('nip-'+d.nama)||'';
+  var tersimpan=localStorage.getItem('nip-'+d.nama)||(d.nama==='Wartam'?'19740704 200801 1 008':'');
   document.getElementById('nip').value=tersimpan;
   document.getElementById('nipTampil').textContent=tersimpan?'NIP. '+tersimpan:'';
   document.getElementById('status').textContent=d.baris.length+' entri jurnal '+d.nama+'. Klik Cetak / Simpan PDF untuk mencetak.';
