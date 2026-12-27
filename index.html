@@ -58,7 +58,7 @@ function tampil(nama){
    '<p style="display:flex;justify-content:space-between"><span>Nama Guru: <b>'+esc(d.nama)+'</b> &nbsp;|&nbsp; Mata Pelajaran: '+esc(d.mapel)+'</span><span>Tahun Ajaran/Semester : 2026/2027/1</span></p>'+
    '<table><thead><tr><th>No</th><th>Hari, Tanggal</th><th>Kelas</th><th>Jam Ke</th><th>Materi</th><th>Absensi</th></tr></thead><tbody>'+rows+'</tbody></table>'+
    '<div class="ttd"><div>Mengetahui,<br>Kepala SMP Negeri 4 Majenang<div class="nama">Raden Sri Pramana Budiarsa, S.Pd., M.Pd.</div>NIP. 19670830 199203 1 005</div>'+
-   '<div>Majenang, '+kini.getDate()+' '+BULAN[kini.getMonth()+1]+' '+kini.getFullYear()+'<br>Guru Mata Pelajaran<div class="nama">'+esc(d.nama)+'</div></div></div>';
+   '<div>Majenang, '+kini.getDate()+' '+BULAN[kini.getMonth()+1]+' '+kini.getFullYear()+'<br>Guru Mata Pelajaran<div class="nama">'+esc(d.nama)+'</div><span id="nipTampil"></span></div></div>';
   document.getElementById('lembar').style.display='block';
   var tersimpan=document.getElementById('nip').value.trim()||localStorage.getItem('nip-'+d.nama)||(d.nama==='Wartam'?'19740704 200801 1 008':'');
   document.getElementById('nip').value=tersimpan;
